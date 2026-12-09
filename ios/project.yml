@@ -1,0 +1,34 @@
+# Generate the Xcode project with XcodeGen:  brew install xcodegen && xcodegen generate
+name: SpyShield
+options: { bundleIdPrefix: io.spyshield, deploymentTarget: { iOS: "17.0" } }
+packages:
+  SpyShieldCore: { path: SpyShieldCore }
+configs: { Debug: debug, Release: release }
+settings:
+  base:
+    SWIFT_VERSION: "5.9"
+    MARKETING_VERSION: "1.0.0"
+    CURRENT_PROJECT_VERSION: "1"
+    DEVELOPMENT_TEAM: "" # set via CI / local override; never committed
+schemes:
+  SpyShield:
+    build: { targets: { SpyShield: all } }
+    test: { targets: [SpyShieldAppTests] }
+targets:
+  SpyShield:
+    type: application
+    platform: iOS
+    sources: [SpyShield]
+    dependencies: [{ package: SpyShieldCore }]
+    entitlements: { path: SpyShield/Resources/SpyShield.entitlements }
+    info: { path: SpyShield/Resources/Info.plist }
+    settings:
+      base: { PRODUCT_BUNDLE_IDENTIFIER: io.spyshield.app, INFOPLIST_FILE: SpyShield/Resources/Info.plist }
+      configs:
+        Debug: { SPYSHIELD_API_BASE_URL: "https://api.dev.spyshield.example" }
+        Release: { SPYSHIELD_API_BASE_URL: "https://api.spyshield.example" }
+  SpyShieldAppTests:
+    type: bundle.unit-test
+    platform: iOS
+    sources: [SpyShieldTests]
+    dependencies: [{ target: SpyShield }]

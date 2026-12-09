@@ -1,0 +1,23 @@
+{
+  "": {
+    "swift-dependencies": "/home/user/spyshield/ios/SpyShieldCore/.build/x86_64-unknown-linux-gnu/debug/SpyShieldCore.build/master.swiftdeps"
+  },
+  "/home/user/spyshield/ios/SpyShieldCore/Sources/SpyShieldCore/DetectionEngine.swift": {
+    "dependencies": "/home/user/spyshield/ios/SpyShieldCore/.build/x86_64-unknown-linux-gnu/debug/SpyShieldCore.build/DetectionEngine.d",
+    "object": "/home/user/spyshield/ios/SpyShieldCore/.build/x86_64-unknown-linux-gnu/debug/SpyShieldCore.build/DetectionEngine.swift.o",
+    "swiftmodule": "/home/user/spyshield/ios/SpyShieldCore/.build/x86_64-unknown-linux-gnu/debug/SpyShieldCore.build/DetectionEngine~partial.swiftmodule",
+    "swift-dependencies": "/home/user/spyshield/ios/SpyShieldCore/.build/x86_64-unknown-linux-gnu/debug/SpyShieldCore.build/DetectionEngine.swiftdeps"
+  },
+  "/home/user/spyshield/ios/SpyShieldCore/Sources/SpyShieldCore/ExplainerAndCapabilities.swift": {
+    "dependencies": "/home/user/spyshield/ios/SpyShieldCore/.build/x86_64-unknown-linux-gnu/debug/SpyShieldCore.build/ExplainerAndCapabilities.d",
+    "object": "/home/user/spyshield/ios/SpyShieldCore/.build/x86_64-unknown-linux-gnu/debug/SpyShieldCore.build/ExplainerAndCapabilities.swift.o",
+    "swiftmodule": "/home/user/spyshield/ios/SpyShieldCore/.build/x86_64-unknown-linux-gnu/debug/SpyShieldCore.build/ExplainerAndCapabilities~partial.swiftmodule",
+    "swift-dependencies": "/home/user/spyshield/ios/SpyShieldCore/.build/x86_64-unknown-linux-gnu/debug/SpyShieldCore.build/ExplainerAndCapabilities.swiftdeps"
+  },
+  "/home/user/spyshield/ios/SpyShieldCore/Sources/SpyShieldCore/Model.swift": {
+    "dependencies": "/home/user/spyshield/ios/SpyShieldCore/.build/x86_64-unknown-linux-gnu/debug/SpyShieldCore.build/Model.d",
+    "object": "/home/user/spyshield/ios/SpyShieldCore/.build/x86_64-unknown-linux-gnu/debug/SpyShieldCore.build/Model.swift.o",
+    "swiftmodule": "/home/user/spyshield/ios/SpyShieldCore/.build/x86_64-unknown-linux-gnu/debug/SpyShieldCore.build/Model~partial.swiftmodule",
+    "swift-dependencies": "/home/user/spyshield/ios/SpyShieldCore/.build/x86_64-unknown-linux-gnu/debug/SpyShieldCore.build/Model.swiftdeps"
+  }
+}

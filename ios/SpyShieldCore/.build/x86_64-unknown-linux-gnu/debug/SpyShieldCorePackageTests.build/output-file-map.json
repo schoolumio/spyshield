@@ -1,0 +1,11 @@
+{
+  "": {
+    "swift-dependencies": "/home/user/spyshield/ios/SpyShieldCore/.build/x86_64-unknown-linux-gnu/debug/SpyShieldCorePackageTests.build/master.swiftdeps"
+  },
+  "/home/user/spyshield/ios/SpyShieldCore/.build/x86_64-unknown-linux-gnu/debug/SpyShieldCorePackageTests.derived/runner.swift": {
+    "dependencies": "/home/user/spyshield/ios/SpyShieldCore/.build/x86_64-unknown-linux-gnu/debug/SpyShieldCorePackageTests.build/runner.d",
+    "object": "/home/user/spyshield/ios/SpyShieldCore/.build/x86_64-unknown-linux-gnu/debug/SpyShieldCorePackageTests.build/runner.swift.o",
+    "swiftmodule": "/home/user/spyshield/ios/SpyShieldCore/.build/x86_64-unknown-linux-gnu/debug/SpyShieldCorePackageTests.build/runner~partial.swiftmodule",
+    "swift-dependencies": "/home/user/spyshield/ios/SpyShieldCore/.build/x86_64-unknown-linux-gnu/debug/SpyShieldCorePackageTests.build/runner.swiftdeps"
+  }
+}

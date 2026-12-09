@@ -1,0 +1,98 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <!-- Install-time (normal) permission: Android 15 screen-recording visibility callback. -->
+    <uses-permission android:name="android.permission.DETECT_SCREEN_RECORDING" />
+    <!-- Runtime: cellular call state only (never call content, numbers or contacts). -->
+    <uses-permission android:name="android.permission.READ_PHONE_STATE" />
+    <!-- Runtime, optional: lets the "End call" quick action use TelecomManager.endCall for cellular calls. -->
+    <uses-permission android:name="android.permission.ANSWER_PHONE_CALLS" />
+    <!-- Runtime (Android 13+): alerts. -->
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+    <uses-permission android:name="android.permission.VIBRATE" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_SPECIAL_USE" />
+    <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
+    <uses-permission android:name="android.permission.INTERNET" />
+    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+    <!-- Special access the user grants in Settings, optional: foreground-app awareness during calls. -->
+    <uses-permission android:name="android.permission.PACKAGE_USAGE_STATS"
+        tools:ignore="ProtectedPermissions" />
+
+    <!-- Deliberately NOT requested: QUERY_ALL_PACKAGES, RECORD_AUDIO, CAMERA, READ_CONTACTS,
+         READ_CALL_LOG, SYSTEM_ALERT_WINDOW, accessibility services. -->
+
+    <!-- Package visibility: only the explicit packages in AppCatalog (kept in sync by a unit test). -->
+    <queries>
+        <package android:name="com.whatsapp" />
+        <package android:name="com.whatsapp.w4b" />
+        <package android:name="com.hecorat.screenrecorder.free" />
+        <package android:name="com.kimcy929.screenrecorder" />
+        <package android:name="com.rsupport.mvagent" />
+        <package android:name="com.duapps.recorder" />
+        <package android:name="com.nll.acr" />
+        <package android:name="com.appstar.callrecorder" />
+        <package android:name="com.teamviewer.quicksupport.market" />
+        <package android:name="com.teamviewer.teamviewer.market.mobile" />
+        <package android:name="com.anydesk.anydeskandroid" />
+        <package android:name="com.carriez.flutter_hbb" />
+        <package android:name="com.microsoft.rdc.androidx" />
+        <package android:name="com.google.chromeremotedesktop" />
+        <package android:name="com.splashtop.remote.pad" />
+    </queries>
+
+    <application
+        android:name=".SpyShieldApp"
+        android:allowBackup="false"
+        android:dataExtractionRules="@xml/data_extraction_rules"
+        android:fullBackupContent="false"
+        android:icon="@mipmap/ic_launcher"
+        android:roundIcon="@mipmap/ic_launcher"
+        android:label="@string/app_name"
+        android:networkSecurityConfig="@xml/network_security_config"
+        android:supportsRtl="true"
+        android:theme="@style/Theme.SpyShield">
+
+        <activity
+            android:name=".MainActivity"
+            android:exported="true"
+            android:launchMode="singleTask"
+            android:windowSoftInputMode="adjustResize">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+
+        <service
+            android:name=".service.ProtectionService"
+            android:exported="false"
+            android:foregroundServiceType="specialUse">
+            <property
+                android:name="android.app.PROPERTY_SPECIAL_USE_FGS_SUBTYPE"
+                android:value="Continuous on-device privacy monitoring of call state and audio-capture indicators, started and stopped by the user" />
+        </service>
+
+        <!-- Only active after the user explicitly enables it in system settings. Looks at the
+             category of WhatsApp notifications only; never message text. -->
+        <service
+            android:name=".monitor.WhatsAppCallListenerService"
+            android:exported="true"
+            android:label="@string/listener_label"
+            android:permission="android.permission.BIND_NOTIFICATION_LISTENER_SERVICE">
+            <intent-filter>
+                <action android:name="android.service.notification.NotificationListenerService" />
+            </intent-filter>
+        </service>
+
+        <receiver
+            android:name=".service.BootReceiver"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.intent.action.BOOT_COMPLETED" />
+                <action android:name="android.intent.action.MY_PACKAGE_REPLACED" />
+            </intent-filter>
+        </receiver>
+    </application>
+</manifest>

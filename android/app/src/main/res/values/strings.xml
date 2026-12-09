@@ -1,0 +1,5 @@
+<resources>
+    <string name="app_name">SpyShield AI</string>
+    <string name="tagline">Know when your privacy may be at risk.</string>
+    <string name="listener_label">SpyShield call detection</string>
+</resources>

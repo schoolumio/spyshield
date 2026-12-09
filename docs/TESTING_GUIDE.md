@@ -37,7 +37,7 @@ You need a computer with: Java 21, Node 22, and PostgreSQL 16 (or Docker). Open 
    ✅ `premium: false`.
 5. Try to use a paid thing without paying: `curl -si localhost:3000/v1/sync/incidents -H 'authorization: Bearer <accessToken>'`
    ✅ refused (not 200). The server guards paid features.
-6. Try the AI helper: `POST /v1/assistant` → ✅ refused (Premium + consent needed) or "503 not configured". It must never return a made-up answer.
+6. Try the AI helper: `POST /v1/assistant/explain` → ✅ refused (Premium + consent needed) or "503 not configured". It must never return a made-up answer.
 7. Type the wrong password 12 times fast → ✅ you get "429 too many requests". That is the lock on the door.
 8. Stop it: `Ctrl+C`, then `docker compose down -v`.
 
@@ -56,7 +56,7 @@ You need a computer with: Java 21, Node 22, and PostgreSQL 16 (or Docker). Open 
 ### 3B. First-run checks
 1. Read the welcome and consent screens. ✅ Nothing is ticked for you, and no screen says "you are safe" or "100%".
 2. Turn protection on. ✅ A permanent notification appears (this is the honest "I am watching" sign).
-3. Open the **What SpyShield can and can't do** / limits text. ✅ It says it cannot see other apps recording and cannot control other apps' calls.
+3. Find the **"What it cannot do"** / **"What this can and cannot do"** text. ✅ It says it cannot see other apps recording and cannot control other apps' calls.
 4. Dashboard with nothing happening → ✅ shows **Clear**, and the words explain Clear ≠ safe. If the phone isn't Android 15, ✅ it says screen-recording detection isn't available (not "Clear" for that part).
 
 ### 3C. The "definitely" test (Android 15+ only)
@@ -68,7 +68,7 @@ You need a computer with: Java 21, Node 22, and PostgreSQL 16 (or Docker). Open 
 ### 3D. The "maybe" test
 1. Install any free voice-recorder app and a screen-recorder app (they count as warning signs).
 2. Make a normal phone call to a friend (allow the Phone permission when asked). ✅ Status becomes **Unknown/Checking** during the call.
-3. During the call, start recording in the voice-recorder app. ✅ Status can become **SUSPICIOUS** (needs enough different clues for your sensitivity setting; try Settings → Sensitivity → High). It must never say CONFIRMED here.
+3. During the call, start recording in the voice-recorder app. ✅ Status can become **SUSPICIOUS** (needs enough different clues for your sensitivity setting; try Settings → Alert sensitivity → High). It must never say CONFIRMED here.
 4. End the call. ✅ It returns to Clear after the clues expire (5 minutes).
 
 ### 3E. WhatsApp test (no message reading!)
@@ -87,7 +87,7 @@ You need a computer with: Java 21, Node 22, and PostgreSQL 16 (or Docker). Open 
 
 ### 3H. Privacy & your data
 1. Settings → Privacy: ✅ every sharing switch is OFF by default.
-2. Delete all history → ✅ History is empty. Reboot phone → ✅ protection comes back if you enabled "start after reboot".
+2. Delete all history → ✅ History is empty. Reboot phone → ✅ protection comes back by itself (if protection was on before the reboot).
 3. Turn on airplane mode → ✅ detection still works (it never needed the internet).
 
 ### 3I. Point the app at your own server (optional)

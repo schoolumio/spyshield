@@ -12,12 +12,12 @@ jobs:
         with: { distribution: temurin, java-version: "21" }
       - uses: gradle/actions/setup-gradle@v4
       - name: Tests gate the release
-        run: gradle :detection-core:test :app:testProdReleaseUnitTest --console=plain
+        run: ./gradlew :detection-core:test :app:testProdReleaseUnitTest --console=plain
       - name: Decode upload keystore (never committed)
         run: echo "$KEYSTORE_B64" | base64 -d > "$RUNNER_TEMP/upload.jks"
         env: { KEYSTORE_B64: "${{ secrets.ANDROID_UPLOAD_KEYSTORE_B64 }}" }
       - name: Build signed Android App Bundle
-        run: gradle :app:bundleProdRelease -Pspyshield.versionCode=${{ github.run_number }} -Pspyshield.versionName=${GITHUB_REF_NAME#android-v} -Pspyshield.tlsPins="${{ vars.TLS_PINS }}" --console=plain
+        run: ./gradlew :app:bundleProdRelease -Pspyshield.versionCode=${{ github.run_number }} -Pspyshield.versionName=${GITHUB_REF_NAME#android-v} -Pspyshield.tlsPins="${{ vars.TLS_PINS }}" --console=plain
         env:
           SPYSHIELD_KEYSTORE_FILE: ${{ runner.temp }}/upload.jks
           SPYSHIELD_KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}

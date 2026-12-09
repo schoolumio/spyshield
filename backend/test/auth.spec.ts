@@ -116,3 +116,23 @@ describe('password hashing', () => {
     expect(passwordProblem('a perfectly fine passphrase')).toBeNull();
   });
 });
+
+describe('JWT secret rotation', () => {
+  const OLD = 'old-secret-old-secret-old-secret-old-1';
+  const NEW = 'new-secret-new-secret-new-secret-new-1';
+  const tokenWith = (secret: string, sub: string) => jwt.sign({}, secret, { algorithm: 'HS256', subject: sub, issuer: 'spyshield', expiresIn: 600 });
+
+  it('accepts the previous secret only while JWT_SECRET_PREVIOUS is set; never an unknown secret', async () => {
+    const rotating = await createApp({ env: { JWT_SECRET: NEW, JWT_SECRET_PREVIOUS: OLD } });
+    const u = await signUp(rotating);
+    const sub = (jwt.decode(u.accessToken) as jwt.JwtPayload).sub as string;
+    await rotating.http().get('/v1/me').set(bearer(tokenWith(OLD, sub))).expect(200);
+    await rotating.http().get('/v1/me').set(bearer(tokenWith('x'.repeat(40), sub))).expect(401);
+    await rotating.app.close(); await rotating.pool.end();
+
+    const done = await createApp({ env: { JWT_SECRET: NEW }, skipReset: true });
+    await done.http().get('/v1/me').set(bearer(tokenWith(OLD, sub))).expect(401);
+    await done.http().get('/v1/me').set(bearer(tokenWith(NEW, sub))).expect(200);
+    await done.app.close(); await done.pool.end();
+  });
+});

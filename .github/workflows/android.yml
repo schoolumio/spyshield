@@ -12,13 +12,13 @@ jobs:
         with: { distribution: temurin, java-version: "21" }
       - uses: gradle/actions/setup-gradle@v4
       - name: Detection engine tests (pure JVM)
-        run: gradle :detection-core:test --console=plain
+        run: ./gradlew :detection-core:test --console=plain
       - name: App unit + Robolectric tests
-        run: gradle :app:testDevDebugUnitTest --console=plain
+        run: ./gradlew :app:testDevDebugUnitTest --console=plain
       - name: Lint (errors fail the build)
-        run: gradle :app:lintDevDebug --console=plain
+        run: ./gradlew :app:lintDevDebug --console=plain
       - name: Release bundle builds and minifies (unsigned)
-        run: gradle :app:bundleProdRelease --console=plain
+        run: ./gradlew :app:bundleProdRelease -Pspyshield.allowNoPins=true --console=plain
       - uses: actions/upload-artifact@v4
         if: always()
         with: { name: android-reports, path: "android/**/build/reports/**" }

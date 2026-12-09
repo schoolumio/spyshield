@@ -128,6 +128,7 @@ class AppViewModel @Inject constructor(
     fun cameraPrivacy() = report(actions.openCameraPrivacy())
     fun endCall() = report(actions.endCellularCall())
     fun openWhatsApp() = report(actions.openWhatsApp())
+    fun warnOtherParty() = report(actions.warnOtherParty())
     fun openListenerSettings() = actions.openNotificationListenerSettings()
     fun openUsageSettings() = actions.openUsageAccessSettings()
     fun openAppSettings() = actions.openAppSettings()

@@ -10,6 +10,7 @@ const schema = z.object({
   DATABASE_SSL: bool,
   REDIS_URL: z.string().optional().default(''),
   JWT_SECRET: z.string().min(32, 'JWT_SECRET must be at least 32 characters'),
+  JWT_SECRET_PREVIOUS: z.string().min(32).optional().or(z.literal('').transform(() => undefined)),
   JWT_ISSUER: z.string().default('spyshield'),
   ACCESS_TOKEN_TTL_SECONDS: z.coerce.number().int().min(60).default(900),
   REFRESH_TOKEN_TTL_DAYS: z.coerce.number().int().min(1).default(30),

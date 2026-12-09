@@ -20,6 +20,11 @@ data class ActionResult(val effective: Boolean, val message: String)
  * None of them silently controls another app, and none claims to.
  */
 class PrivacyActions(private val context: Context) {
+    companion object {
+        const val WARNING_TEXT = "Privacy heads-up: my privacy app flagged that this call may be at risk of being recorded " +
+            "(it cannot be sure). Please be careful what you share, and consider ending the call and continuing another way."
+    }
+
 
     /** Requests the system microphone mute. Calls in other apps are NOT guaranteed to honour it. */
     fun muteMicrophone(): ActionResult = try {
@@ -66,6 +71,13 @@ class PrivacyActions(private val context: Context) {
             ?: return ActionResult(false, "WhatsApp is not installed.")
         launch(pm.getLaunchIntentForPackage(pkg)!!)
         return ActionResult(true, "Opened WhatsApp. Manage mute, camera and the call there — SpyShield cannot control it.")
+    }
+
+    /** Opens the system share sheet with a pre-written warning. The user picks the app/chat and sends it; we never send anything. */
+    fun warnOtherParty(): ActionResult {
+        val send = Intent(Intent.ACTION_SEND).setType("text/plain").putExtra(Intent.EXTRA_TEXT, WARNING_TEXT)
+        launch(Intent.createChooser(send, "Warn the other person"))
+        return ActionResult(true, "Choose where to send the warning. Nothing is sent until you press send.")
     }
 
     fun openNotificationListenerSettings() = launch(Intent(Settings.ACTION_NOTIFICATION_LISTENER_SETTINGS))

@@ -156,3 +156,12 @@ dependencies {
     kspAndroidTest(libs.hilt.compiler)
     debugImplementation(libs.androidx.compose.ui.test.manifest)
 }
+
+// Release safety: a production release must carry certificate pins. Local smoke builds can opt out explicitly.
+gradle.taskGraph.whenReady {
+    val buildsProdRelease = allTasks.any { it.project == project && it.name.matches(Regex("(bundle|assemble|package)ProdRelease")) }
+    val pins = (project.findProperty("spyshield.tlsPins") as String?).orEmpty()
+    if (buildsProdRelease && pins.isBlank() && project.findProperty("spyshield.allowNoPins") != "true") {
+        throw GradleException("Refusing to build prodRelease without -Pspyshield.tlsPins=sha256/... (use -Pspyshield.allowNoPins=true for local smoke builds only).")
+    }
+}

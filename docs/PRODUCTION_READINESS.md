@@ -10,8 +10,8 @@ Legend: ✅ done in repo & verified here · 🟡 implemented, needs external ver
 - ✅ Secrets only via env; gitleaks in CI.
 - ✅ Refresh rotation + reuse detection; rate limits; helmet; audit log with hashed IP.
 - ✅ Encrypted local DB; tokens in Keystore/Keychain.
-- 🟡 TLS pinning: mechanism done; ⬜ supply real SPKI pins (build refuses empty pins for `prod` is **not** enforced yet — verify before release).
-- ⬜ Independent penetration test; ⬜ JWT key rotation procedure (see Deployment).
+- 🟡 TLS pinning: mechanism done; ⬜ supply real SPKI pins (✅ `prodRelease` builds now fail without `-Pspyshield.tlsPins`).
+- ⬜ Independent penetration test; ✅ JWT key rotation via `JWT_SECRET_PREVIOUS` (tested).
 - ⬜ WAF / DDoS protection at the edge.
 ## Privacy & compliance (Nigeria NDPA 2023)
 - ✅ Consent records, export, delete (cascade), default-off sharing, minimal data.

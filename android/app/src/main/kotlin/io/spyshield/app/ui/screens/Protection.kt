@@ -85,6 +85,7 @@ fun LiveProtectionScreen(vm: AppViewModel, nav: NavHostController, snack: Snackb
         ActionButton(caps, PrivacyAction.DISABLE_CAMERA, vm::cameraPrivacy, "Open camera privacy settings")
         ActionButton(caps, PrivacyAction.END_CELLULAR_CALL, vm::endCall, enabled = a.calls.any { it.kind == io.spyshield.detection.CallKind.CELLULAR })
         ActionButton(caps, PrivacyAction.OPEN_WHATSAPP, vm::openWhatsApp)
+        ActionButton(caps, PrivacyAction.WARN_OTHER_PARTY, vm::warnOtherParty)
         SpyCard {
             Body(PrivacyAction.SHOW_PRIVACY_WARNING.label + " — " + caps.getValue(PrivacyAction.SHOW_PRIVACY_WARNING).note, muted = true)
             Body("Privacy warning: do not discuss passwords, financial details or other sensitive information on a call you cannot verify.")

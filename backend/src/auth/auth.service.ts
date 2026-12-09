@@ -85,7 +85,15 @@ export class AuthService {
 
   verifyAccess(token: string): AccessClaims {
     try {
-      const p = jwt.verify(token, this.cfg.JWT_SECRET, { algorithms: ['HS256'], issuer: this.cfg.JWT_ISSUER }) as jwt.JwtPayload;
+      const opts = { algorithms: ['HS256' as const], issuer: this.cfg.JWT_ISSUER };
+      let p: jwt.JwtPayload;
+      try {
+        p = jwt.verify(token, this.cfg.JWT_SECRET, opts) as jwt.JwtPayload;
+      } catch (e) {
+        // Key rotation: tokens signed with the previous secret stay valid until they expire (short TTL).
+        if (!this.cfg.JWT_SECRET_PREVIOUS) throw e;
+        p = jwt.verify(token, this.cfg.JWT_SECRET_PREVIOUS, opts) as jwt.JwtPayload;
+      }
       if (typeof p.sub !== 'string') throw new Error('no sub');
       return { sub: p.sub };
     } catch {

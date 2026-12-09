@@ -20,6 +20,7 @@ enum class PrivacyAction(val label: String) {
     DISABLE_CAMERA("Disable camera"),
     END_CELLULAR_CALL("End cellular call"),
     OPEN_WHATSAPP("Open WhatsApp"),
+    WARN_OTHER_PARTY("Warn the other person"),
     EMERGENCY_PRIVACY_MODE("Emergency privacy mode"),
     SHOW_PRIVACY_WARNING("Show privacy warning"),
 }
@@ -65,6 +66,8 @@ object PlatformCapabilities {
             "Uses TelecomManager.endCall with ANSWER_PHONE_CALLS permission; cellular calls only, may be refused by the OS or OEM."),
         ActionSupport(PrivacyAction.OPEN_WHATSAPP, Support.SUPPORTED,
             "Opens WhatsApp so you can manage the call yourself. SpyShield cannot control WhatsApp calls."),
+        ActionSupport(PrivacyAction.WARN_OTHER_PARTY, Support.SUPPORTED,
+            "Opens the share sheet with a ready-made message. YOU choose the app and press send; SpyShield never contacts anyone itself and cannot see your chats."),
         ActionSupport(PrivacyAction.EMERGENCY_PRIVACY_MODE, Support.SUPPORTED,
             "Hides sensitive data inside SpyShield and shows guidance. It cannot stop external recording."),
         ActionSupport(PrivacyAction.SHOW_PRIVACY_WARNING, Support.SUPPORTED, "Displays an in-app warning."),

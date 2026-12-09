@@ -10,7 +10,7 @@
 4. CI builds image `ghcr.io/<org>/spyshield-backend:<sha>`. Run migration job (`deploy/k8s/backend.yaml`) **before** rolling the Deployment; migrations are forward-only and idempotent per-version.
 5. Terminate TLS at the ingress, set `TRUST_PROXY=true`; expose only `/api/*`. Keep `/metrics` internal (token-protected).
 6. Probes: `/healthz` (liveness), `/readyz` (DB). Alerts on 5xx rate, auth failures, refresh-reuse events, p95 latency.
-7. Backups: daily PITR; test restore quarterly. Rotation: JWT secret by dual-key rollout (add `JWT_SECRET_PREVIOUS` support before first rotation — **not yet implemented**).
+7. Backups: daily PITR; test restore quarterly. Rotation: JWT secret by dual-key rollout: move the old value to `JWT_SECRET_PREVIOUS`, set the new `JWT_SECRET`, deploy, and remove the previous one after `ACCESS_TOKEN_TTL_SECONDS` (default 15 min). Refresh tokens are opaque and unaffected.
 
 ## Android
 * Create Play app, enable Play App Signing; upload key kept offline; CI release job reads `ANDROID_UPLOAD_KEYSTORE_B64` etc. from the protected `production` environment.

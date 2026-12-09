@@ -90,6 +90,10 @@ struct LiveProtectionView: View {
                 Body("Muting and camera control: iOS does not let apps mute your microphone or disable your camera. Use the controls inside your call, or Control Centre.", muted: true)
                 SecondaryButton(title: "Open Settings \u{203A} Privacy") { if let u = URL(string: UIApplication.openSettingsURLString) { UIApplication.shared.open(u) } }
                 SecondaryButton(title: "Open WhatsApp") { if let u = URL(string: "whatsapp://") { UIApplication.shared.open(u) } }
+                // You choose the app and press send; SpyShield never contacts anyone itself.
+                ShareLink(item: "Privacy heads-up: my privacy app flagged that this call may be at risk of being recorded (it cannot be sure). Please be careful what you share, and consider ending the call and continuing another way.") {
+                    Text("Warn the other person").frame(maxWidth: .infinity).padding().background(SpyColors.surface).clipShape(RoundedRectangle(cornerRadius: 12))
+                }
                 Body("Opening WhatsApp lets you manage your call yourself. SpyShield cannot control it.", muted: true)
             }
             SectionTitle("Emergency privacy mode")

@@ -1,0 +1,27 @@
+# Local development only. Credentials here are throwaway and must never be reused elsewhere.
+services:
+  db:
+    image: postgres:16-alpine
+    environment: { POSTGRES_USER: spyshield, POSTGRES_PASSWORD: dev-only-password, POSTGRES_DB: spyshield }
+    ports: ["5432:5432"]
+    volumes: [pgdata:/var/lib/postgresql/data]
+    healthcheck: { test: ["CMD-SHELL", "pg_isready -U spyshield"], interval: 5s, retries: 10 }
+  redis:
+    image: redis:7-alpine
+    ports: ["6379:6379"]
+  migrate:
+    build: .
+    command: ["node", "dist/db/migrate-cli.js"]
+    environment: &env
+      NODE_ENV: development
+      DATABASE_URL: postgres://spyshield:dev-only-password@db:5432/spyshield
+      REDIS_URL: redis://redis:6379
+      JWT_SECRET: dev-only-secret-dev-only-secret-dev-only-secret
+      AUDIT_HMAC_KEY: dev-only-audit-key-1234
+    depends_on: { db: { condition: service_healthy } }
+  api:
+    build: .
+    environment: *env
+    ports: ["3000:3000"]
+    depends_on: { migrate: { condition: service_completed_successfully }, redis: { condition: service_started } }
+volumes: { pgdata: {} }

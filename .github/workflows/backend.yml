@@ -1,0 +1,39 @@
+name: Backend
+on:
+  push: { branches: [main], paths: ["backend/**", "docs/openapi.json", ".github/workflows/backend.yml"] }
+  pull_request: { paths: ["backend/**", "docs/openapi.json", ".github/workflows/backend.yml"] }
+defaults: { run: { working-directory: backend } }
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:16
+        env: { POSTGRES_HOST_AUTH_METHOD: trust, POSTGRES_DB: spyshield_test }
+        ports: ["5433:5432"]
+        options: --health-cmd "pg_isready -U postgres" --health-interval 5s --health-retries 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22, cache: npm, cache-dependency-path: backend/package-lock.json }
+      - run: npm ci
+      - run: npm run lint
+      - name: Tests (real PostgreSQL)
+        run: npm test
+        env: { TEST_DATABASE_URL: "postgres://postgres@localhost:5433/spyshield_test" }
+      - run: npm run build
+      - name: Dependency vulnerabilities (production deps, high+)
+        run: npm run audit
+      - name: OpenAPI document is up to date
+        run: npm run openapi -- ../docs/openapi.json && git diff --exit-code ../docs/openapi.json
+  image:
+    needs: test
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    permissions: { contents: read, packages: write }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: docker/login-action@v3
+        with: { registry: ghcr.io, username: "${{ github.actor }}", password: "${{ secrets.GITHUB_TOKEN }}" }
+      - uses: docker/build-push-action@v6
+        with: { context: backend, push: true, tags: "ghcr.io/${{ github.repository_owner }}/spyshield-backend:${{ github.sha }}" }

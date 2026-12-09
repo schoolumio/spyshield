@@ -1,0 +1,27 @@
+name: Android release (signed bundle)
+on:
+  push: { tags: ["android-v*"] }
+defaults: { run: { working-directory: android } }
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    environment: production   # requires reviewer approval; holds the signing secrets
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: "21" }
+      - uses: gradle/actions/setup-gradle@v4
+      - name: Tests gate the release
+        run: gradle :detection-core:test :app:testProdReleaseUnitTest --console=plain
+      - name: Decode upload keystore (never committed)
+        run: echo "$KEYSTORE_B64" | base64 -d > "$RUNNER_TEMP/upload.jks"
+        env: { KEYSTORE_B64: "${{ secrets.ANDROID_UPLOAD_KEYSTORE_B64 }}" }
+      - name: Build signed Android App Bundle
+        run: gradle :app:bundleProdRelease -Pspyshield.versionCode=${{ github.run_number }} -Pspyshield.versionName=${GITHUB_REF_NAME#android-v} -Pspyshield.tlsPins="${{ vars.TLS_PINS }}" --console=plain
+        env:
+          SPYSHIELD_KEYSTORE_FILE: ${{ runner.temp }}/upload.jks
+          SPYSHIELD_KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+          SPYSHIELD_KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
+          SPYSHIELD_KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
+      - uses: actions/upload-artifact@v4
+        with: { name: app-prod-release.aab, path: android/app/build/outputs/bundle/prodRelease/*.aab }

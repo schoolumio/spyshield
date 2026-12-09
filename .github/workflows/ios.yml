@@ -1,0 +1,27 @@
+name: iOS
+on:
+  push: { branches: [main], paths: ["ios/**", ".github/workflows/ios.yml"] }
+  pull_request: { paths: ["ios/**", ".github/workflows/ios.yml"] }
+jobs:
+  core:
+    name: SpyShieldCore tests (Linux)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: swift-actions/setup-swift@v2
+        with: { swift-version: "6.0" }
+      - run: swift test
+        working-directory: ios/SpyShieldCore
+  app:
+    name: App build + tests (simulator)
+    runs-on: macos-15
+    steps:
+      - uses: actions/checkout@v4
+      - run: brew install xcodegen
+      - run: xcodegen generate
+        working-directory: ios
+      - name: Build and test on iOS Simulator
+        working-directory: ios
+        run: |
+          xcodebuild test -project SpyShield.xcodeproj -scheme SpyShield \
+            -destination 'platform=iOS Simulator,name=iPhone 16' CODE_SIGNING_ALLOWED=NO

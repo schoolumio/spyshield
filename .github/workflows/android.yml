@@ -1,0 +1,46 @@
+name: Android
+on:
+  push: { branches: [main], paths: ["android/**", ".github/workflows/android.yml"] }
+  pull_request: { paths: ["android/**", ".github/workflows/android.yml"] }
+defaults: { run: { working-directory: android } }
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: "21" }
+      - uses: gradle/actions/setup-gradle@v4
+      - name: Detection engine tests (pure JVM)
+        run: gradle :detection-core:test --console=plain
+      - name: App unit + Robolectric tests
+        run: gradle :app:testDevDebugUnitTest --console=plain
+      - name: Lint (errors fail the build)
+        run: gradle :app:lintDevDebug --console=plain
+      - name: Release bundle builds and minifies (unsigned)
+        run: gradle :app:bundleProdRelease --console=plain
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: android-reports, path: "android/**/build/reports/**" }
+  device-tests:
+    # Managed Virtual Devices across the supported API matrix; needs KVM-enabled runners.
+    runs-on: ubuntu-latest
+    needs: test
+    strategy:
+      fail-fast: false
+      matrix: { api: [29, 31, 33, 34, 35, 36] }
+    steps:
+      - uses: actions/checkout@v4
+      - name: Enable KVM
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules && sudo udevadm trigger --name-match=kvm
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: "21" }
+      - uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: ${{ matrix.api }}
+          arch: x86_64
+          target: google_apis
+          working-directory: android
+          script: ./gradlew :app:connectedDevDebugAndroidTest --console=plain

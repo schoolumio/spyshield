@@ -1,3 +1,5 @@
+> **New to this? Use `docs/BEGINNER_GUIDE.md` instead — it starts from zero and uses clicks, not commands.**
+
 # How to test SpyShield — step by step (explained simply)
 
 Think of it as three tests, from easiest to hardest. Do them in order. Tick each box.
